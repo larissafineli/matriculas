@@ -4,7 +4,7 @@
 
 ## Status do Projeto
 
-Em andamento: **modelagem** (casos de uso, histórias de usuário e diagrama de classes). Ainda não há código.
+Em andamento: **modelagem** (casos de uso, histórias de usuário e diagrama de classes) e **projeto Spring Boot** com classes, atributos e stubs dos métodos. Login, banco de dados e front-end ainda não foram implementados.
 
 ## Índice
 
@@ -13,6 +13,7 @@ Em andamento: **modelagem** (casos de uso, histórias de usuário e diagrama de 
 - [Tecnologias](#tecnologias)
 - [Diagrama de Casos de Uso](#diagrama-de-casos-de-uso)
 - [Histórias de Usuário](#histórias-de-usuário)
+- [Como executar os testes](#como-executar-os-testes)
 - [Autora](#autora)
 
 ## Sobre o Projeto
@@ -151,6 +152,15 @@ Como aluno, quero que minha inscrição seja informada ao sistema de cobranças 
 Como professor, quero ver os alunos matriculados em cada disciplina para conhecer minhas turmas.
 
 - O professor escolhe a disciplina e vê a lista de alunos.
+
+## Como executar os testes
+
+É preciso ter o JDK 25 instalado.
+
+```bash
+cd backend
+./mvnw test
+```
 
 ## Autora
 
