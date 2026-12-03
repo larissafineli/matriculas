@@ -13,6 +13,8 @@
 | Front ligado à API | Falta |
 | Sistema de cobranças | Simulado (registro no log) |
 
+Os próximos passos estão em [PENDENCIAS.md](PENDENCIAS.md).
+
 ## Índice
 
 - [Sobre o Projeto](#sobre-o-projeto)
