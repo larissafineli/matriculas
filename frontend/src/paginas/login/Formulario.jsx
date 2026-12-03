@@ -1,18 +1,24 @@
 import { useState } from 'react'
 import { ArrowRight, Eye, EyeSlash, Lock, User } from '@phosphor-icons/react'
 import Aviso from '../../componentes/Aviso.jsx'
-import { usuarios } from '../../dados/exemplo.js'
+import { api } from '../../api/api.js'
 
 export default function Formulario({ aoEntrar }) {
   const [erro, setErro] = useState('')
   const [visivel, setVisivel] = useState(false)
   const Olho = visivel ? EyeSlash : Eye
 
-  function entrar(evento) {
+  async function entrar(evento) {
     evento.preventDefault()
-    const login = new FormData(evento.target).get('usuario').trim().toLowerCase()
-    if (Object.hasOwn(usuarios, login)) aoEntrar(usuarios[login])
-    else setErro('Hmm, não achamos esse usuário. Que tal um dos atalhos abaixo?')
+    const dados = new FormData(evento.target)
+    setErro('')
+    try {
+      await api.get('/eu').catch(() => {}) // faz o servidor entregar o token CSRF
+      const pessoa = await api.post('/login', { login: dados.get('usuario').trim(), senha: dados.get('senha') })
+      await aoEntrar(pessoa)
+    } catch (e) {
+      setErro(e.status === 401 ? 'Usuário ou senha incorretos.' : e.message)
+    }
   }
 
   return (

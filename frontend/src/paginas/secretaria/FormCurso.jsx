@@ -6,7 +6,7 @@ export default function FormCurso({ curso, disciplinas, aoSalvar, aoDesistir }) 
       id: curso?.id,
       nome: dados.get('nome').trim(),
       creditos: Number(dados.get('creditos')),
-      disciplinas: dados.getAll('disciplinas'),
+      disciplinaIds: dados.getAll('disciplinas'),
     })
   }
 
@@ -17,11 +17,12 @@ export default function FormCurso({ curso, disciplinas, aoSalvar, aoDesistir }) 
       <fieldset>
         <legend>Disciplinas do curso</legend>
         {disciplinas.map((d) => (
-          <label key={d}>
-            <input type="checkbox" name="disciplinas" value={d} defaultChecked={curso?.disciplinas.includes(d)} />
-            {d}
+          <label key={d.id}>
+            <input type="checkbox" name="disciplinas" value={d.id} defaultChecked={curso?.disciplinas.some((x) => x.id === d.id)} />
+            {d.nome}
           </label>
         ))}
+        {disciplinas.length === 0 && <span className="miudo">Cadastre disciplinas na aba Disciplinas.</span>}
       </fieldset>
       <button className="botao secundario">{curso ? 'Salvar' : 'Adicionar'}</button>
       {curso && <button type="button" className="discreto" onClick={aoDesistir}>Desistir</button>}

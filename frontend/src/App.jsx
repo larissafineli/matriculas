@@ -1,8 +1,8 @@
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import { SignOut, UserCircle } from '@phosphor-icons/react'
+import { api, carregar } from './api/api.js'
 import Cabecalho from './componentes/Cabecalho.jsx'
 import Rodape from './componentes/Rodape.jsx'
-import { estadoInicial } from './dados/exemplo.js'
 import Aluno from './paginas/aluno/Aluno.jsx'
 import useTela from './navegacao/useTela.js'
 import Inicio from './paginas/inicio/Inicio.jsx'
@@ -16,20 +16,28 @@ const links = [['#situacoes', 'Situações'], ['#como-funciona', 'Como funciona'
 export default function App() {
   const [usuario, setUsuario] = useState(null)
   const [tela, ir] = useTela()
-  const [estado, setEstado] = useState(estadoInicial)
+  const [estado, setEstado] = useState(null)
 
-  const logado = tela === 'painel' && usuario
+  const logado = tela === 'painel' && usuario && estado
   const Pagina = logado && paginas[usuario.perfil]
   const noLogin = tela === 'login'
   const naCapa = !logado && !noLogin
 
-  function entrar(pessoa) {
-    setUsuario(pessoa)
+  const recarregar = useCallback(async () => {
+    if (usuario) setEstado(await carregar(usuario.perfil))
+  }, [usuario])
+
+  async function entrar(pessoa) {
+    const perfil = pessoa.perfil.toLowerCase()
+    setEstado(await carregar(perfil))
+    setUsuario({ ...pessoa, perfil })
     ir('painel')
   }
 
-  function sair() {
+  async function sair() {
+    await api.post('/logout').catch(() => {})
     setUsuario(null)
+    setEstado(null)
     ir('inicio')
   }
 
@@ -50,7 +58,7 @@ export default function App() {
           </button>
         )}
       </Cabecalho>
-      {logado && <Pagina usuario={usuario} estado={estado} setEstado={setEstado} />}
+      {logado && <Pagina usuario={usuario} estado={estado} recarregar={recarregar} />}
       {noLogin && <Login aoEntrar={entrar} />}
       {naCapa && <Inicio aoEntrar={() => ir('login')} />}
       <Rodape />
