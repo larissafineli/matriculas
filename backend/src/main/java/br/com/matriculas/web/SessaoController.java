@@ -40,6 +40,10 @@ class SessaoController {
     Respostas.Pessoa entrar(@Valid @RequestBody Credenciais c, HttpServletRequest pedido, HttpServletResponse resposta) {
         Authentication auth = autenticacao
                 .authenticate(UsernamePasswordAuthenticationToken.unauthenticated(c.login(), c.senha()));
+        return abrirSessao(auth, pedido, resposta);
+    }
+
+    Respostas.Pessoa abrirSessao(Authentication auth, HttpServletRequest pedido, HttpServletResponse resposta) {
         if (pedido.getSession(false) != null) {
             pedido.changeSessionId();
         }

@@ -58,7 +58,7 @@ export async function carregar(perfil) {
     }))
   }
 
-  if (perfil === 'aluno') estado.matriculas = await api.get('/aluno/matriculas')
+  if (perfil === 'aluno' && semestre) estado.matriculas = await api.get('/aluno/matriculas')
   if (perfil === 'professor' && semestre) estado.turmas = await api.get('/professor/turmas')
   if (perfil === 'secretaria') {
     ;[estado.cursos, estado.disciplinas, estado.professores, estado.alunos] = await Promise.all([
