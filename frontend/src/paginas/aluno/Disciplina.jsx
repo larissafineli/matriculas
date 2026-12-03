@@ -8,7 +8,7 @@ const situacoes = { ATIVA: 'confirmada', CANCELADA: 'cancelada' }
 
 export default function Disciplina({ oferta, estado, aoEscolher, aoDesistir }) {
   const minha = estado.matriculas.find((m) => m.ofertaId === oferta.id)
-  const lotada = oferta.alunos.length >= MAX_ALUNOS
+  const lotada = oferta.inscritos >= MAX_ALUNOS
   const aberto = estado.periodoAberto
 
   return (
@@ -17,7 +17,7 @@ export default function Disciplina({ oferta, estado, aoEscolher, aoDesistir }) {
         {oferta.nome}
         <span className="docente">{oferta.professor}</span>
       </th>
-      <td><Ocupacao total={oferta.alunos.length} /></td>
+      <td><Ocupacao total={oferta.inscritos} /></td>
       <td>
         <div className="acoes">
           {!aberto && <span className="miudo">{situacoes[oferta.status]}</span>}

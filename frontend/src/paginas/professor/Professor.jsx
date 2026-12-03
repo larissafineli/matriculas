@@ -4,31 +4,33 @@ import Ocupacao from '../../componentes/Ocupacao.jsx'
 import Tabela from '../../componentes/Tabela.jsx'
 import './Professor.css'
 
-export default function Professor({ usuario, estado }) {
-  const minhas = estado.ofertas.filter((o) => o.professor === usuario.nome)
-  const [id, setId] = useState(minhas[0]?.id)
-  const atual = minhas.find((o) => o.id === id) ?? minhas[0]
+export default function Professor({ estado }) {
+  const minhas = estado.turmas
+  const [id, setId] = useState(minhas[0]?.oferta.id)
+  const atual = minhas.find((t) => t.oferta.id === id) ?? minhas[0]
 
   if (!atual) return <main className="pagina"><Aviso>Você ainda não tem turmas neste semestre.</Aviso></main>
 
   return (
     <main className="pagina">
-      <h1>Suas turmas</h1>
+      <h1>Suas turmas · {estado.semestre}</h1>
       <p className="miudo turmas-nota">Escolha uma turma para ver os nomes.</p>
       <Tabela colunas={['Disciplina', 'Inscritos']}>
-        {minhas.map((o) => (
-          <tr key={o.id} className={o.id === atual.id ? 'selecionada' : undefined}>
+        {minhas.map(({ oferta }) => (
+          <tr key={oferta.id} className={oferta.id === atual.oferta.id ? 'selecionada' : undefined}>
             <th scope="row">
-              <button className="turma" aria-pressed={o.id === atual.id} onClick={() => setId(o.id)}>{o.nome}</button>
+              <button className="turma" aria-pressed={oferta.id === atual.oferta.id} onClick={() => setId(oferta.id)}>
+                {oferta.disciplina}
+              </button>
             </th>
-            <td><Ocupacao total={o.alunos.length} /></td>
+            <td><Ocupacao total={oferta.inscritos} /></td>
           </tr>
         ))}
       </Tabela>
-      <h2 className="turma-titulo">{atual.nome}</h2>
-      {atual.status === 'CANCELADA' && <Aviso>Esta turma foi cancelada por não atingir o mínimo.</Aviso>}
+      <h2 className="turma-titulo">{atual.oferta.disciplina}</h2>
+      {atual.oferta.status === 'CANCELADA' && <Aviso>Esta turma foi cancelada por não atingir o mínimo.</Aviso>}
       <ol className="nomes">
-        {atual.alunos.map((nome) => <li key={nome}>{nome}</li>)}
+        {atual.alunos.map((nome, i) => <li key={`${nome}-${i}`}>{nome}</li>)}
       </ol>
     </main>
   )
