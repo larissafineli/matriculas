@@ -4,6 +4,9 @@ import java.security.Principal;
 import java.time.LocalDate;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -67,15 +70,33 @@ class CurriculoController {
     @ResponseStatus(HttpStatus.CREATED)
     Respostas.Oferta ofertar(@Valid @RequestBody OfertaForm form) {
         Curriculo curriculo = matriculas.curriculoAtual();
-        Disciplina disciplina = disciplinas.findById(form.disciplinaId())
-                .orElseThrow(() -> new RegraException("Disciplina não encontrada."));
-        Professor professor = usuarios.findById(form.professorId())
-                .filter(Professor.class::isInstance).map(Professor.class::cast)
-                .orElseThrow(() -> new RegraException("Professor não encontrado."));
-        OfertaDisciplina oferta = ofertas.save(new OfertaDisciplina(disciplina, professor));
+        curriculo.exigirAlteravel();
+        OfertaDisciplina oferta = ofertas.save(new OfertaDisciplina(disciplina(form), professor(form)));
         curriculo.getOfertas().add(oferta);
         curriculos.save(curriculo);
         return Respostas.Oferta.de(oferta);
+    }
+
+    @PutMapping("/ofertas/{id}")
+    Respostas.Oferta editar(@PathVariable String id, @Valid @RequestBody OfertaForm form) {
+        return Respostas.Oferta.de(servico.editarOferta(id, disciplina(form), professor(form)));
+    }
+
+    @DeleteMapping("/ofertas/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    void remover(@PathVariable String id) {
+        servico.removerOferta(id);
+    }
+
+    private Disciplina disciplina(OfertaForm form) {
+        return disciplinas.findById(form.disciplinaId())
+                .orElseThrow(() -> new RegraException("Disciplina não encontrada."));
+    }
+
+    private Professor professor(OfertaForm form) {
+        return usuarios.findById(form.professorId())
+                .filter(Professor.class::isInstance).map(Professor.class::cast)
+                .orElseThrow(() -> new RegraException("Professor não encontrado."));
     }
 
     @PostMapping("/periodo")

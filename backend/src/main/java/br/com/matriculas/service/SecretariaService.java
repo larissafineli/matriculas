@@ -8,8 +8,10 @@ import org.springframework.transaction.annotation.Transactional;
 import br.com.matriculas.model.Aluno;
 import br.com.matriculas.model.Curriculo;
 import br.com.matriculas.model.Curso;
+import br.com.matriculas.model.Disciplina;
 import br.com.matriculas.model.OfertaDisciplina;
 import br.com.matriculas.model.PeriodoMatricula;
+import br.com.matriculas.model.Professor;
 import br.com.matriculas.model.RegraException;
 import br.com.matriculas.model.Secretaria;
 import br.com.matriculas.model.StatusOferta;
@@ -44,7 +46,31 @@ public class SecretariaService {
 
     public Curriculo gerarCurriculo(String login, String cursoId, String semestre) {
         Curso curso = cursos.findById(cursoId).orElseThrow(() -> new RegraException("Curso não encontrado."));
+        curriculos.findFirstByOrderBySemestreDesc().ifPresent(atual -> atual.exigirSucessor(semestre));
         return curriculos.save(usuarios.buscar(login, Secretaria.class).gerarCurriculo(curso, semestre));
+    }
+
+    @Transactional
+    public OfertaDisciplina editarOferta(String ofertaId, Disciplina disciplina, Professor professor) {
+        Curriculo curriculo = matriculas.curriculoAtual();
+        curriculo.exigirAlteravel();
+        OfertaDisciplina oferta = ofertaDo(curriculo, ofertaId);
+        oferta.alterar(disciplina, professor);
+        return ofertas.save(oferta);
+    }
+
+    @Transactional
+    public void removerOferta(String ofertaId) {
+        Curriculo curriculo = matriculas.curriculoAtual();
+        OfertaDisciplina oferta = ofertaDo(curriculo, ofertaId);
+        curriculo.remover(oferta);
+        ofertas.delete(oferta);
+        curriculos.save(curriculo);
+    }
+
+    private OfertaDisciplina ofertaDo(Curriculo curriculo, String ofertaId) {
+        return curriculo.getOfertas().stream().filter(o -> o.getId().equals(ofertaId)).findFirst()
+                .orElseThrow(() -> new RegraException("Essa turma não está no currículo atual."));
     }
 
     @Transactional

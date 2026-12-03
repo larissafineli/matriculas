@@ -39,7 +39,7 @@ export const api = {
 // Monta tudo o que as telas precisam, de acordo com o perfil de quem entrou.
 export async function carregar(perfil) {
   const estado = {
-    semestre: null, periodoAberto: false, ofertas: [], matriculas: [], turmas: [],
+    semestre: null, periodoAberto: false, periodo: 'SEM_PERIODO', ofertas: [], matriculas: [], turmas: [],
     cursos: [], disciplinas: [], professores: [], alunos: [],
   }
   const semCurriculo = (erro) => {
@@ -51,8 +51,10 @@ export async function carregar(perfil) {
   if (semestre) {
     estado.semestre = semestre.semestre
     estado.periodoAberto = semestre.periodoAberto
+    estado.periodo = semestre.periodo
     estado.ofertas = semestre.ofertas.map((o) => ({
       id: o.id, nome: o.disciplina, professor: o.professor, inscritos: o.inscritos, status: o.status,
+      disciplinaId: o.disciplinaId, professorId: o.professorId,
     }))
   }
 

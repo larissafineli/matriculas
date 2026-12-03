@@ -21,12 +21,14 @@ export default function Periodo({ estado, recarregar }) {
       <p className="resumo">
         <Icone size={24} aria-hidden="true" />
         {aberto ? 'Matrículas abertas' : 'Matrículas fechadas'} · {estado.semestre}
+        {estado.periodo === 'ENCERRADO' && ' · período encerrado'}
       </p>
-      {aberto ? (
+      {estado.periodo === 'EM_ANDAMENTO' && (
         <button className="botao" onClick={() => agir(() => api.post('/secretaria/periodo/encerramento'))}>
           Encerrar período
         </button>
-      ) : (
+      )}
+      {estado.periodo === 'SEM_PERIODO' && (
         <form className="adicionar" onSubmit={abrir}>
           <label>Início<input name="inicio" type="date" required /></label>
           <label>Fim<input name="fim" type="date" required /></label>
