@@ -1,0 +1,126 @@
+@startuml classes
+!pragma layout smetana
+title Sistema de Matrículas - Diagrama de Classes (v3)
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+hide empty members
+
+abstract class Usuario #DBEAFE {
+  - id : String
+  - nome : String
+  - login : String
+  - senhaHash : String
+  + autenticar(senha : String) : boolean
+  + definirSenha(senha : String) : void
+  + getPerfil() : Perfil
+}
+class Aluno #DBEAFE {
+  - numeroMatricula : String
+  + matricular(oferta : OfertaDisciplina, tipo : TipoOpcao, curriculo : Curriculo) : Matricula
+  + cancelar(matricula : Matricula) : void
+  + ativas() : List<Matricula>
+  + ativasNo(curriculo : Curriculo) : List<Matricula>
+}
+class Professor #DBEAFE {
+  + listarAlunos(oferta : OfertaDisciplina) : List<Inscrito>
+}
+class Secretaria #DBEAFE {
+  + gerarCurriculo(curso : Curso, semestre : String) : Curriculo
+  + abrirPeriodo(inicio : LocalDate, fim : LocalDate) : PeriodoMatricula
+  + encerrarPeriodo(curriculo : Curriculo) : void
+}
+
+class Curso #FEF3C7 {
+  - id : String
+  - nome : String
+  - creditos : int
+}
+class Disciplina #FEF3C7 {
+  - id : String
+  - nome : String
+}
+class Curriculo #FEF3C7 {
+  - id : String
+  - semestre : String
+  + contem(ofertaId : String) : boolean
+  + exigirAlteravel() : void
+  + remover(oferta : OfertaDisciplina) : void
+  + exigirSucessor(novoSemestre : String) : void
+}
+class OfertaDisciplina #FEF3C7 {
+  - id : String
+  - versao : Long
+  - status : StatusOferta
+  + alterar(disciplina : Disciplina, professor : Professor) : void
+  + temVaga() : boolean
+  + inscrever(inscrito : Inscrito) : void
+  + remover(alunoId : String) : void
+  + encerrar() : void
+}
+
+class Matricula #EDE9FE {
+  - tipo : TipoOpcao
+  - status : StatusMatricula
+  - data : LocalDateTime
+  + cancelar() : void
+}
+class PeriodoMatricula #EDE9FE {
+  - id : String
+  - inicio : LocalDate
+  - fim : LocalDate
+  - encerrado : boolean
+  + estaAberto() : boolean
+  + encerrar() : void
+}
+class Inscrito <<record>> #EDE9FE {
+  alunoId : String
+  nome : String
+}
+
+interface ServicoCobranca #F3F4F6 {
+  + notificar(aluno : Aluno, matriculas : List<Matricula>) : void
+}
+class ServicoCobrancaSimulado #F3F4F6
+
+enum Perfil {
+  ALUNO
+  PROFESSOR
+  SECRETARIA
+}
+enum TipoOpcao {
+  OBRIGATORIA
+  ALTERNATIVA
+}
+enum StatusMatricula {
+  ATIVA
+  CANCELADA
+}
+enum StatusOferta {
+  ABERTA
+  LOTADA
+  ATIVA
+  CANCELADA
+}
+
+Usuario <|-- Aluno
+Usuario <|-- Professor
+Usuario <|-- Secretaria
+Usuario --> Perfil
+
+Curso "1" o-- "1..*" Disciplina
+Curriculo "*" --> "1" Curso
+Curriculo "1" --> "0..1" PeriodoMatricula
+Curriculo "1" *-- "0..*" OfertaDisciplina
+OfertaDisciplina "*" --> "1" Disciplina
+OfertaDisciplina "*" --> "1" Professor : ministrada por
+OfertaDisciplina "1" *-- "0..60" Inscrito
+OfertaDisciplina --> StatusOferta
+
+Aluno "1" *-- "*" Matricula
+Matricula "*" --> "1" OfertaDisciplina
+Matricula --> TipoOpcao
+Matricula --> StatusMatricula
+
+ServicoCobranca <|.. ServicoCobrancaSimulado
+Aluno ..> ServicoCobranca : é cobrado por
+@enduml
