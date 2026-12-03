@@ -35,7 +35,7 @@
 
 - [Casos de uso](docs/casos-de-uso.md)
 - [Diagrama de classes (versão atual)](docs/diagrama-de-classes.md)
-- [Diagrama de classes (versão 1)](docs/versoes/diagrama-de-classes-v1.md)
+- Versões anteriores: [casos de uso v1](docs/versoes/casos-de-uso-v1.md), [classes v1](docs/versoes/diagrama-de-classes-v1.md) e [classes v2](docs/versoes/diagrama-de-classes-v2.md)
 - [Arquitetura](docs/arquitetura.md)
 - [Pendências](PENDENCIAS.md)
 
@@ -49,7 +49,7 @@ A secretaria gera o currículo de cada semestre e mantém os dados de disciplina
 
 - Login com usuário e senha para alunos, professores e secretaria.
 - Cadastro, edição e exclusão de cursos, disciplinas, professores e alunos.
-- Geração do currículo do semestre e inclusão de turmas.
+- Geração do currículo de cada semestre, com inclusão, edição e remoção de turmas.
 - Abertura e encerramento do período de matrículas.
 - Matrícula em até 4 disciplinas obrigatórias (1ª opção) e 2 optativas (alternativas).
 - Cancelamento de matrícula dentro do período.
@@ -58,7 +58,7 @@ A secretaria gera o currículo de cada semestre e mantém os dados de disciplina
 - Notificação ao sistema de cobranças (simulada).
 - Consulta dos alunos matriculados pelo professor.
 
-**Limitações atuais:** uma turma incluída no currículo não pode ser editada nem removida; cada currículo tem um único período de matrículas, sem reabertura; as telas trabalham com o currículo mais recente.
+**Limitações atuais:** turma com alunos inscritos não pode ser removida nem trocar de disciplina; cada currículo tem um único período de matrículas, sem reabertura; as telas trabalham com o currículo mais recente.
 
 ## 🛠 Tecnologias Utilizadas
 
@@ -89,7 +89,7 @@ flowchart LR
         cancelar(["Cancelar matrícula"]):::aluno
         consultar(["Consultar alunos matriculados"]):::professor
         manter(["Manter disciplinas, professores e alunos"]):::secretaria
-        curriculo(["Gerar currículo do semestre"]):::secretaria
+        curriculo(["Gerar currículo e turmas do semestre"]):::secretaria
         periodo(["Gerenciar período de matrículas"]):::secretaria
         encerrar(["Encerrar período de matrículas"]):::secretaria
         notificar(["Notificar cobrança"]):::comum
@@ -110,6 +110,8 @@ flowchart LR
     curriculo -. "include" .-> login
     periodo -. "include" .-> login
     matricular -. "include" .-> notificar
+    cancelar -. "include" .-> notificar
+    encerrar -. "include" .-> notificar
     encerrar -. "extend" .-> periodo
 
     classDef aluno fill:#dbeafe,stroke:#1d4ed8,color:#111827
@@ -142,6 +144,8 @@ Como secretaria, quero manter os dados de cursos, disciplinas, professores e alu
 Como secretaria, quero gerar o currículo de cada semestre para definir as disciplinas ofertadas.
 
 - O currículo pertence a um curso e a um semestre.
+- Um novo currículo é de um semestre posterior, depois de encerrado o período atual.
+- Turma sem alunos pode ser removida; com alunos, só o professor pode mudar.
 
 **HU04 – Período de matrículas**
 Como secretaria, quero definir o período de matrículas para controlar quando os alunos podem se matricular ou cancelar.
