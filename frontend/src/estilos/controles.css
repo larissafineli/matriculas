@@ -1,0 +1,10 @@
+.botao { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); font: inherit; font-size: 15px; cursor: pointer; padding: var(--space-2) var(--space-4); border: 1px solid var(--vinho); border-radius: 999px; background: var(--vinho); color: var(--papel); }
+.botao:hover { background: var(--vinho-escuro); }
+.botao.secundario { background: transparent; color: var(--vinho); }
+.botao.secundario:hover { background: var(--tingido); }
+.botao.claro { background: var(--papel); border-color: var(--papel); color: var(--vinho); font-size: 17.5px; }
+.botao.claro:hover { background: var(--tingido); }
+.botao:disabled { opacity: .4; cursor: not-allowed; }
+label { display: flex; flex-direction: column; gap: var(--space-1); font-size: 14px; }
+input, select { font: inherit; padding: var(--space-3); border: 1px solid #8d7a80; border-radius: 6px; background: #fff; color: var(--tinta); }
+.bolha { display: grid; place-items: center; flex-shrink: 0; width: 48px; height: 48px; border-radius: 50%; background: var(--tingido); color: var(--vinho); }

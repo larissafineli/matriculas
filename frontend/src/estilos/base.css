@@ -1,0 +1,17 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root { font-family: 'Schibsted Grotesk Variable', system-ui, sans-serif; color: var(--tinta); background: var(--papel); }
+html { scroll-behavior: smooth; }
+body { font-size: 16.5px; line-height: 1.5; }
+#root { min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1; }
+h1 { font-size: 52px; line-height: 1.1; letter-spacing: -.02em; }
+h2 { font-size: 28px; line-height: 1.2; }
+h3 { font-size: 18px; font-weight: 500; }
+ul, ol { list-style: none; }
+svg { flex-shrink: 0; }
+:focus-visible { outline: 3px solid var(--vinho); outline-offset: 2px; }
+.pagina { width: 100%; max-width: var(--largura); margin: 0 auto; padding: var(--space-7) var(--space-5); }
+.miudo { font-size: 15px; color: var(--suave); }
+.resumo { font-size: 19px; margin-top: var(--space-3); }
+@media (max-width: 48rem) { h1 { font-size: 36px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

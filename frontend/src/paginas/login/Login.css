@@ -1,0 +1,26 @@
+.login { display: grid; grid-template-columns: 1fr 1fr; min-height: 36rem; }
+.boasvindas { background: var(--vinho); color: var(--papel); display: flex; align-items: center; justify-content: flex-end; }
+.boasvindas > div { width: 100%; max-width: calc(var(--largura) / 2); padding: var(--space-8) var(--space-7) var(--space-8) var(--space-5); }
+.boasvindas h1 { margin-bottom: var(--space-6); }
+.boasvindas li { display: flex; align-items: center; gap: var(--space-4); padding: var(--space-4) 0; font-size: 19px; border-top: 1px solid rgb(250 246 240 / .25); }
+.acesso { display: flex; align-items: center; justify-content: center; padding: var(--space-7) var(--space-5); }
+.acesso > div { width: 100%; max-width: 24rem; }
+.acesso h2 { margin-bottom: var(--space-5); }
+.acesso form { display: flex; flex-direction: column; gap: var(--space-2); }
+.acesso label { margin-top: var(--space-2); }
+.campo { display: flex; align-items: center; gap: var(--space-2); padding: 0 var(--space-3); background: #fff; border: 1px solid #8d7a80; border-radius: 12px; color: var(--suave); }
+.campo:focus-within { outline: 3px solid var(--vinho); outline-offset: 2px; }
+.campo input { flex: 1; min-width: 0; border: 0; padding: var(--space-3) 0; outline: 0; }
+.campo button { display: grid; place-items: center; background: none; border: 0; padding: var(--space-1); cursor: pointer; color: var(--suave); }
+.acesso form > .botao { margin-top: var(--space-4); padding: var(--space-3); font-size: 17.5px; }
+.divisor { display: flex; align-items: center; gap: var(--space-3); margin: var(--space-6) 0 var(--space-4); font-size: 14px; color: var(--suave); }
+.divisor::before, .divisor::after { content: ''; flex: 1; height: 1px; background: var(--linha); }
+.atalhos { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-3); }
+.atalhos button { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); padding: var(--space-3) var(--space-1); font: inherit; font-size: 15px; cursor: pointer; background: var(--tingido); color: var(--vinho); border: 0; border-radius: 12px; }
+.atalhos button:hover { background: var(--vinho); color: var(--papel); }
+@media (max-width: 48rem) {
+  .login { grid-template-columns: 1fr; }
+  .boasvindas > div { padding: var(--space-6) var(--space-5); }
+  .boasvindas ul { display: none; }
+  .boasvindas h1 { margin: 0; }
+}

@@ -4,7 +4,7 @@
 
 ## Status do Projeto
 
-Em andamento: **modelagem** (casos de uso, histórias de usuário e diagrama de classes) e **projeto Spring Boot** com classes, atributos e stubs dos métodos. Login, banco de dados e front-end ainda não foram implementados.
+Em andamento: **modelagem** (casos de uso, histórias de usuário e diagrama de classes) e **projeto Spring Boot** com classes, atributos e stubs dos métodos. O **protótipo em React** funciona com dados de exemplo, que se perdem ao recarregar a página. Login real, banco de dados e API ainda não foram implementados.
 
 ## Índice
 
@@ -14,6 +14,7 @@ Em andamento: **modelagem** (casos de uso, histórias de usuário e diagrama de 
 - [Diagrama de Casos de Uso](#diagrama-de-casos-de-uso)
 - [Histórias de Usuário](#histórias-de-usuário)
 - [Como executar os testes](#como-executar-os-testes)
+- [Como executar o protótipo](#como-executar-o-protótipo)
 - [Autora](#autora)
 
 ## Sobre o Projeto
@@ -161,6 +162,20 @@ Como professor, quero ver os alunos matriculados em cada disciplina para conhece
 cd backend
 ./mvnw test
 ```
+
+## Como executar o protótipo
+
+É preciso ter o Node.js instalado.
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Para testar as regras de matrícula do protótipo: `npm test` dentro de `frontend/`.
+
+Abra o endereço mostrado no terminal, clique em Entrar e use um dos atalhos de aluno, professor ou secretaria. Nesta versão de demonstração a senha não é conferida.
 
 ## Autora
 

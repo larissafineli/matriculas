@@ -1,0 +1,12 @@
+:root {
+  --vinho: #7a1f3d;
+  --vinho-escuro: #5c152d;
+  --papel: #faf6f0;
+  --tinta: #2a1d21;
+  --suave: #6b5a60;
+  --linha: #e4d8d0;
+  --tingido: #f3e6e4;
+  --space-1: .25rem; --space-2: .5rem; --space-3: .75rem; --space-4: 1rem;
+  --space-5: 1.5rem; --space-6: 2rem; --space-7: 3rem; --space-8: 4rem;
+  --largura: 72rem;
+}

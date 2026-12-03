@@ -1,0 +1,7 @@
+.retorno { min-height: 1.5em; color: var(--vinho); margin: var(--space-4) 0 var(--space-2); }
+.escolha { display: inline-flex; align-items: center; gap: var(--space-1); }
+.docente { display: block; font-size: 14px; font-weight: 400; color: var(--suave); }
+@media (max-width: 48rem) {
+  .escolha, td .botao { white-space: nowrap; }
+  td .acoes { flex-wrap: wrap; gap: var(--space-1); }
+}

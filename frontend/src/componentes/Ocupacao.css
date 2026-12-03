@@ -1,0 +1,2 @@
+.ocupacao { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2); font-variant-numeric: tabular-nums; }
+.nota { font-size: 14px; color: var(--vinho); }

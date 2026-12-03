@@ -1,0 +1,8 @@
+.turmas-nota { margin: var(--space-3) 0 var(--space-4); }
+.turma { font: inherit; background: none; border: 0; padding: var(--space-1) 0; cursor: pointer; color: var(--tinta); text-align: left; }
+.turma:hover { text-decoration: underline; }
+.selecionada .turma { color: var(--vinho); text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+.turma-titulo { margin-top: var(--space-7); }
+.nomes { columns: 12rem; column-gap: var(--space-6); margin-top: var(--space-4); list-style: decimal inside; font-variant-numeric: tabular-nums; }
+.nomes li { padding: var(--space-1) 0; break-inside: avoid; }
+.nomes li::marker { color: var(--suave); font-size: 14px; }

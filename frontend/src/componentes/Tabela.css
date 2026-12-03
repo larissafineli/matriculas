@@ -1,0 +1,11 @@
+.rolagem { overflow-x: auto; }
+.tabela { width: 100%; border-collapse: collapse; }
+.tabela th, .tabela td { padding: var(--space-2) var(--space-4) var(--space-2) 0; text-align: left; vertical-align: middle; }
+.tabela thead th { font-size: 14px; font-weight: 400; color: var(--suave); border-bottom: 1px solid var(--tinta); }
+.tabela tbody th { font-weight: 500; }
+.tabela tbody tr { border-bottom: 1px solid var(--linha); }
+.tabela tr > :last-child { text-align: right; padding-right: 0; }
+.acoes { display: flex; justify-content: flex-end; align-items: center; gap: var(--space-3); min-height: 40px; white-space: nowrap; }
+.discreto { display: inline-flex; align-items: center; gap: var(--space-1); font: inherit; font-size: 15px; background: none; border: 0; padding: var(--space-1); cursor: pointer; color: var(--vinho); }
+.discreto:hover { text-decoration: underline; }
+.discreto:disabled { opacity: .45; cursor: not-allowed; text-decoration: none; }
