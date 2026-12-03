@@ -42,10 +42,10 @@ public class MatriculaService {
     public Matricula matricular(String login, String ofertaId, TipoOpcao tipo) {
         OfertaDisciplina oferta = ofertaComPeriodoAberto(ofertaId);
         Aluno aluno = usuarios.buscar(login, Aluno.class);
-        Matricula matricula = aluno.matricular(oferta, tipo);
+        Matricula matricula = aluno.matricular(oferta, tipo, curriculoAtual());
         ofertas.save(oferta);
         usuarioRepository.save(aluno);
-        cobranca.notificar(aluno, aluno.ativas());
+        cobranca.notificar(aluno, aluno.ativasNo(curriculoAtual()));
         return matricula;
     }
 
@@ -59,7 +59,7 @@ public class MatriculaService {
         aluno.cancelar(matricula);
         ofertas.save(matricula.getOferta());
         usuarioRepository.save(aluno);
-        cobranca.notificar(aluno, aluno.ativas());
+        cobranca.notificar(aluno, aluno.ativasNo(curriculoAtual()));
     }
 
     void cancelarPorTurmaCancelada(Aluno aluno, List<String> ofertaIds) {
@@ -70,7 +70,7 @@ public class MatriculaService {
         }
         afetadas.forEach(Matricula::cancelar);
         usuarioRepository.save(aluno);
-        cobranca.notificar(aluno, aluno.ativas());
+        cobranca.notificar(aluno, aluno.ativasNo(curriculoAtual()));
     }
 
     private OfertaDisciplina ofertaComPeriodoAberto(String ofertaId) {

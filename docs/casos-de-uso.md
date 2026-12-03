@@ -1,6 +1,6 @@
 # Diagrama de Casos de Uso
 
-Versão 1. Azul: casos de uso do aluno. Amarelo: do professor. Lilás: da secretaria. Cinza: compartilhados.
+Versão 2. Azul: casos de uso do aluno. Amarelo: do professor. Lilás: da secretaria. Cinza: compartilhados.
 
 ```mermaid
 flowchart LR
@@ -15,7 +15,7 @@ flowchart LR
         cancelar(["Cancelar matrícula"]):::aluno
         consultar(["Consultar alunos matriculados"]):::professor
         manter(["Manter disciplinas, professores e alunos"]):::secretaria
-        curriculo(["Gerar currículo do semestre"]):::secretaria
+        curriculo(["Gerar currículo e turmas do semestre"]):::secretaria
         periodo(["Gerenciar período de matrículas"]):::secretaria
         encerrar(["Encerrar período de matrículas"]):::secretaria
         notificar(["Notificar cobrança"]):::comum
@@ -36,6 +36,8 @@ flowchart LR
     curriculo -. "include" .-> login
     periodo -. "include" .-> login
     matricular -. "include" .-> notificar
+    cancelar -. "include" .-> notificar
+    encerrar -. "include" .-> notificar
     encerrar -. "extend" .-> periodo
 
     classDef aluno fill:#dbeafe,stroke:#1d4ed8,color:#111827
@@ -43,3 +45,10 @@ flowchart LR
     classDef secretaria fill:#ede9fe,stroke:#6d28d9,color:#111827
     classDef comum fill:#f3f4f6,stroke:#4b5563,color:#111827
 ```
+
+## Mudanças da versão 1 para a 2
+
+- A cobrança também é avisada no cancelamento de matrícula e no encerramento do período, quando uma turma é cancelada.
+- A geração do currículo passou a incluir a manutenção das turmas do semestre.
+
+Versão anterior: [casos de uso v1](versoes/casos-de-uso-v1.md).

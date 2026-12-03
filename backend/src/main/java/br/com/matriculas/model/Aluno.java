@@ -8,11 +8,12 @@ public class Aluno extends Usuario {
     private String numeroMatricula;
     private List<Matricula> matriculas = new ArrayList<>();
 
-    public Matricula matricular(OfertaDisciplina oferta, TipoOpcao tipo) {
+    /** Os limites de 4 + 2 valem por semestre: só contam as matrículas do currículo informado. */
+    public Matricula matricular(OfertaDisciplina oferta, TipoOpcao tipo, Curriculo curriculo) {
         if (ativas().stream().anyMatch(m -> m.getOferta().getId().equals(oferta.getId()))) {
             throw new RegraException("Você já está nesta disciplina.");
         }
-        long doTipo = ativas().stream().filter(m -> m.getTipo() == tipo).count();
+        long doTipo = ativasNo(curriculo).stream().filter(m -> m.getTipo() == tipo).count();
         if (doTipo >= tipo.limite()) {
             throw new RegraException("Você já usou todas as vagas desse tipo.");
         }
@@ -32,6 +33,10 @@ public class Aluno extends Usuario {
 
     public List<Matricula> ativas() {
         return matriculas.stream().filter(m -> m.getStatus() == StatusMatricula.ATIVA).toList();
+    }
+
+    public List<Matricula> ativasNo(Curriculo curriculo) {
+        return ativas().stream().filter(m -> curriculo.contem(m.getOferta().getId())).toList();
     }
 
     @Override

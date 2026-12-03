@@ -39,7 +39,7 @@ class AlunoController {
 
     @GetMapping("/matriculas")
     List<Respostas.Escolha> minhas(Principal eu) {
-        return usuarios.buscar(eu.getName(), Aluno.class).ativas().stream().map(Respostas.Escolha::de).toList();
+        return usuarios.buscar(eu.getName(), Aluno.class).ativasNo(servico.curriculoAtual()).stream().map(Respostas.Escolha::de).toList();
     }
 
     @PostMapping("/matriculas")

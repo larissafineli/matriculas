@@ -35,6 +35,15 @@ public class OfertaDisciplina {
         this.professor = professor;
     }
 
+    /** Com alunos inscritos só o professor pode mudar. */
+    public void alterar(Disciplina novaDisciplina, Professor novoProfessor) {
+        if (!inscritos.isEmpty() && !novaDisciplina.getId().equals(disciplina.getId())) {
+            throw new RegraException("Essa turma tem alunos inscritos: só o professor pode mudar.");
+        }
+        disciplina = novaDisciplina;
+        professor = novoProfessor;
+    }
+
     public boolean temVaga() {
         return inscritos.size() < MAXIMO;
     }

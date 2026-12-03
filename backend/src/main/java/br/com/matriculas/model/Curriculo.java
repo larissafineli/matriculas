@@ -31,6 +31,35 @@ public class Curriculo {
         this.semestre = semestre;
     }
 
+    public boolean contem(String ofertaId) {
+        return ofertas.stream().anyMatch(o -> o.getId().equals(ofertaId));
+    }
+
+    /** Depois do encerramento as turmas viram resultado e não mudam mais. */
+    public void exigirAlteravel() {
+        if (periodo != null && periodo.isEncerrado()) {
+            throw new RegraException("O período deste semestre já foi encerrado.");
+        }
+    }
+
+    public void remover(OfertaDisciplina oferta) {
+        exigirAlteravel();
+        if (!oferta.getInscritos().isEmpty()) {
+            throw new RegraException("Essa turma tem alunos inscritos e não pode ser removida.");
+        }
+        ofertas.removeIf(o -> o.getId().equals(oferta.getId()));
+    }
+
+    /** O próximo currículo precisa ser de um semestre posterior, com o período atual resolvido. */
+    public void exigirSucessor(String novoSemestre) {
+        if (novoSemestre.compareTo(semestre) <= 0) {
+            throw new RegraException("O novo semestre precisa ser posterior a " + semestre + ".");
+        }
+        if (periodo != null && !periodo.isEncerrado()) {
+            throw new RegraException("Encerre o período de matrículas de " + semestre + " antes.");
+        }
+    }
+
     public String getId() { return id; }
     public String getSemestre() { return semestre; }
     public Curso getCurso() { return curso; }
