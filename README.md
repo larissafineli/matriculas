@@ -230,6 +230,7 @@ Copie `backend/.env.example` para `backend/.env` e preencha. O arquivo `.env` n�
 | --- | --- |
 | `MONGODB_URI` | String de conexão do Atlas, com `/matriculas` antes do `?` |
 | `SECRETARIA_SENHA` | Senha da primeira conta `secretaria` (8 caracteres ou mais) |
+| `APP_LOGIN_RAPIDO` | Opcional (padrão `false`): com `true`, o login mostra cards que entram sem senha nas contas de teste. Só atende o próprio computador; não ligue em servidor publicado |
 
 ### ⚡ Como Executar a Aplicação
 

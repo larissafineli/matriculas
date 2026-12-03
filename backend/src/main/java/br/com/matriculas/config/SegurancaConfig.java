@@ -28,7 +28,7 @@ public class SegurancaConfig {
         return http
                 .csrf(csrf -> csrf.spa())
                 .authorizeHttpRequests(r -> r
-                        .requestMatchers("/api/login", "/error").permitAll()
+                        .requestMatchers("/api/login", "/api/login-rapido/**", "/error").permitAll()
                         .requestMatchers("/api/aluno/**").hasRole("ALUNO")
                         .requestMatchers("/api/professor/**").hasRole("PROFESSOR")
                         .requestMatchers("/api/secretaria/**").hasRole("SECRETARIA")
