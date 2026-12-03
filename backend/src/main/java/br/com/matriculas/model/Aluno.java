@@ -2,20 +2,42 @@ package br.com.matriculas.model;
 
 import java.util.ArrayList;
 import java.util.List;
-import org.springframework.data.mongodb.core.mapping.DocumentReference;
 
 public class Aluno extends Usuario {
 
     private String numeroMatricula;
-
-    @DocumentReference
     private List<Matricula> matriculas = new ArrayList<>();
 
     public Matricula matricular(OfertaDisciplina oferta, TipoOpcao tipo) {
-        throw new UnsupportedOperationException("Ainda não implementado");
+        if (ativas().stream().anyMatch(m -> m.getOferta().getId().equals(oferta.getId()))) {
+            throw new RegraException("Você já está nesta disciplina.");
+        }
+        long doTipo = ativas().stream().filter(m -> m.getTipo() == tipo).count();
+        if (doTipo >= tipo.limite()) {
+            throw new RegraException("Você já usou todas as vagas desse tipo.");
+        }
+        oferta.inscrever(new Inscrito(getId(), getNome()));
+        Matricula matricula = new Matricula(oferta, tipo);
+        matriculas.add(matricula);
+        return matricula;
     }
 
     public void cancelar(Matricula matricula) {
-        throw new UnsupportedOperationException("Ainda não implementado");
+        if (!matriculas.contains(matricula)) {
+            throw new RegraException("Essa matrícula não é sua.");
+        }
+        matricula.getOferta().remover(getId());
+        matricula.cancelar();
     }
+
+    public List<Matricula> ativas() {
+        return matriculas.stream().filter(m -> m.getStatus() == StatusMatricula.ATIVA).toList();
+    }
+
+    @Override
+    public Perfil getPerfil() { return Perfil.ALUNO; }
+
+    public String getNumeroMatricula() { return numeroMatricula; }
+    public void setNumeroMatricula(String numeroMatricula) { this.numeroMatricula = numeroMatricula; }
+    public List<Matricula> getMatriculas() { return matriculas; }
 }

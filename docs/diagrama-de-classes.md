@@ -1,6 +1,6 @@
 # Diagrama de Classes
 
-Versão 1. Azul: usuários. Amarelo: estrutura acadêmica. Lilás: matrícula. Cinza: integração externa.
+Versão 2. Azul: usuários. Amarelo: estrutura acadêmica. Lilás: matrícula. Cinza: integração externa.
 
 ```mermaid
 classDiagram
@@ -13,6 +13,8 @@ classDiagram
         -String login
         -String senhaHash
         +autenticar(String senha) boolean
+        +definirSenha(String senha) void
+        +getPerfil() Perfil
     }
     class Aluno {
         -String numeroMatricula
@@ -20,12 +22,12 @@ classDiagram
         +cancelar(Matricula matricula) void
     }
     class Professor {
-        +listarAlunos(OfertaDisciplina oferta) List~Aluno~
+        +listarAlunos(OfertaDisciplina oferta) List~Inscrito~
     }
     class Secretaria {
         +gerarCurriculo(Curso curso, String semestre) Curriculo
         +abrirPeriodo(LocalDate inicio, LocalDate fim) PeriodoMatricula
-        +encerrarPeriodo(PeriodoMatricula periodo) void
+        +encerrarPeriodo(Curriculo curriculo) void
     }
 
     class Curso {
@@ -43,8 +45,11 @@ classDiagram
     }
     class OfertaDisciplina {
         -String id
+        -Long versao
         -StatusOferta status
         +temVaga() boolean
+        +inscrever(Inscrito inscrito) void
+        +remover(String alunoId) void
         +encerrar() void
     }
 
@@ -59,13 +64,26 @@ classDiagram
         -String id
         -LocalDate inicio
         -LocalDate fim
+        -boolean encerrado
         +estaAberto() boolean
+        +encerrar() void
     }
     class ServicoCobranca {
         <<interface>>
         +notificar(Aluno aluno, List~Matricula~ matriculas) void
     }
 
+    class Inscrito {
+        <<record>>
+        String alunoId
+        String nome
+    }
+    class Perfil {
+        <<enumeration>>
+        ALUNO
+        PROFESSOR
+        SECRETARIA
+    }
     class TipoOpcao {
         <<enumeration>>
         OBRIGATORIA
@@ -87,15 +105,17 @@ classDiagram
     Usuario <|-- Aluno
     Usuario <|-- Professor
     Usuario <|-- Secretaria
+    Usuario --> Perfil
 
     Curso "1" o-- "1..*" Disciplina
-    Curso "1" --> "*" Curriculo
+    Curriculo "*" --> "1" Curso
     Curriculo "1" *-- "1..*" OfertaDisciplina
     Curriculo "1" --> "1" PeriodoMatricula
     OfertaDisciplina "*" --> "1" Disciplina
-    Professor "1" --> "*" OfertaDisciplina : leciona
-    Aluno "1" --> "*" Matricula
-    Matricula "0..60" --> "1" OfertaDisciplina
+    OfertaDisciplina "*" --> "1" Professor : ministrada por
+    OfertaDisciplina "1" *-- "0..60" Inscrito
+    Aluno "1" *-- "*" Matricula
+    Matricula "*" --> "1" OfertaDisciplina
     Aluno ..> ServicoCobranca : notifica
 
     Matricula --> TipoOpcao
@@ -112,6 +132,7 @@ classDiagram
     style OfertaDisciplina fill:#fef3c7,stroke:#b45309,color:#111827
     style Matricula fill:#ede9fe,stroke:#6d28d9,color:#111827
     style PeriodoMatricula fill:#ede9fe,stroke:#6d28d9,color:#111827
+    style Inscrito fill:#ede9fe,stroke:#6d28d9,color:#111827
     style ServicoCobranca fill:#f3f4f6,stroke:#4b5563,color:#111827
 ```
 
@@ -120,3 +141,12 @@ classDiagram
 - Cada aluno tem até 4 matrículas obrigatórias e 2 alternativas por semestre.
 - Uma oferta aceita no máximo 60 alunos; ao atingir o limite, fica lotada.
 - No fim do período, a oferta com menos de 3 alunos é cancelada.
+- Quando uma turma é cancelada, as matrículas nela são canceladas e a cobrança é avisada de novo.
+
+## Mudanças da versão 1 para a 2
+
+- A oferta guarda os inscritos (`Inscrito`) e aponta para o professor, o que evita referência circular no banco.
+- As matrículas ficam dentro do aluno.
+- O curso deixou de listar os currículos; cada currículo aponta para o seu curso.
+- `encerrarPeriodo` recebe o currículo, porque precisa encerrar também as turmas.
+- `TipoOpcao` guarda o limite de cada tipo.

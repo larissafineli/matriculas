@@ -1,15 +1,16 @@
 package br.com.matriculas.model;
 
-import java.util.ArrayList;
 import java.util.List;
-import org.springframework.data.mongodb.core.mapping.DocumentReference;
 
 public class Professor extends Usuario {
 
-    @DocumentReference
-    private List<OfertaDisciplina> ofertas = new ArrayList<>();
-
-    public List<Aluno> listarAlunos(OfertaDisciplina oferta) {
-        throw new UnsupportedOperationException("Ainda não implementado");
+    public List<Inscrito> listarAlunos(OfertaDisciplina oferta) {
+        if (!oferta.getProfessor().getId().equals(getId())) {
+            throw new RegraException("Essa turma é de outro professor.");
+        }
+        return List.copyOf(oferta.getInscritos());
     }
+
+    @Override
+    public Perfil getPerfil() { return Perfil.PROFESSOR; }
 }
