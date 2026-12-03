@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { BookOpen, ChalkboardTeacher, Student } from '@phosphor-icons/react'
+import { BookOpen, ChalkboardTeacher, GraduationCap, Student } from '@phosphor-icons/react'
 import Abas from '../../componentes/Abas.jsx'
 import Cadastro from './Cadastro.jsx'
 import Periodo from './Periodo.jsx'
@@ -7,6 +7,7 @@ import './Secretaria.css'
 
 const abas = [
   { valor: 'curriculo', rotulo: 'Currículo', Icone: BookOpen },
+  { valor: 'cursos', rotulo: 'Cursos', Icone: GraduationCap },
   { valor: 'professores', rotulo: 'Professores', Icone: ChalkboardTeacher },
   { valor: 'alunos', rotulo: 'Alunos', Icone: Student },
 ]

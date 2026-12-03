@@ -20,6 +20,9 @@ export const estadoInicial = {
     oferta(7, 'Estatística', 'Marina Alves', 1),
   ],
   matriculas: [], // { ofertaId, tipo }
+  cursos: [
+    { id: 1, nome: 'Engenharia de Software', creditos: 200, disciplinas: ['Algoritmos', 'Banco de Dados'] },
+  ],
   professores: ['Carlos Lima', 'Marina Alves', 'Paulo Reis'],
   alunos: ['Ana Souza', 'Bruno Dias', 'Clara Nunes'],
 }

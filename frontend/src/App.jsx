@@ -4,6 +4,7 @@ import Cabecalho from './componentes/Cabecalho.jsx'
 import Rodape from './componentes/Rodape.jsx'
 import { estadoInicial } from './dados/exemplo.js'
 import Aluno from './paginas/aluno/Aluno.jsx'
+import useTela from './navegacao/useTela.js'
 import Inicio from './paginas/inicio/Inicio.jsx'
 import Login from './paginas/login/Login.jsx'
 import Professor from './paginas/professor/Professor.jsx'
@@ -14,37 +15,44 @@ const links = [['#situacoes', 'Situações'], ['#como-funciona', 'Como funciona'
 
 export default function App() {
   const [usuario, setUsuario] = useState(null)
-  const [querEntrar, setQuerEntrar] = useState(false)
+  const [tela, ir] = useTela()
   const [estado, setEstado] = useState(estadoInicial)
 
-  function ir(entrar) {
-    setQuerEntrar(entrar)
-    window.scrollTo(0, 0)
+  const logado = tela === 'painel' && usuario
+  const Pagina = logado && paginas[usuario.perfil]
+  const noLogin = tela === 'login'
+  const naCapa = !logado && !noLogin
+
+  function entrar(pessoa) {
+    setUsuario(pessoa)
+    ir('painel')
   }
 
-  const Pagina = usuario && paginas[usuario.perfil]
-  const naCapa = !usuario && !querEntrar
+  function sair() {
+    setUsuario(null)
+    ir('inicio')
+  }
 
   return (
     <>
       <Cabecalho links={naCapa ? links : []}>
-        {usuario && (
+        {logado && (
           <>
             <span className="pessoa"><UserCircle size={24} aria-hidden="true" />{usuario.nome}</span>
-            <button className="botao secundario" onClick={() => setUsuario(null)}>
+            <button className="botao secundario" onClick={sair}>
               <SignOut size={16} aria-hidden="true" />Sair
             </button>
           </>
         )}
-        {!usuario && (
-          <button className="botao secundario" onClick={() => ir(!querEntrar)}>
-            {querEntrar ? 'Voltar ao início' : 'Entrar'}
+        {!logado && (
+          <button className="botao secundario" onClick={() => ir(noLogin ? 'inicio' : 'login')}>
+            {noLogin ? 'Voltar ao início' : 'Entrar'}
           </button>
         )}
       </Cabecalho>
-      {usuario && <Pagina usuario={usuario} estado={estado} setEstado={setEstado} />}
-      {!usuario && querEntrar && <Login aoEntrar={setUsuario} />}
-      {naCapa && <Inicio aoEntrar={() => ir(true)} />}
+      {logado && <Pagina usuario={usuario} estado={estado} setEstado={setEstado} />}
+      {noLogin && <Login aoEntrar={entrar} />}
+      {naCapa && <Inicio aoEntrar={() => ir('login')} />}
       <Rodape />
     </>
   )

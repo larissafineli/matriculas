@@ -4,7 +4,14 @@
 
 ## Status do Projeto
 
-Em andamento: **modelagem** (casos de uso, histórias de usuário e diagrama de classes) e **projeto Spring Boot** com classes, atributos e stubs dos métodos. O **protótipo em React** funciona com dados de exemplo, que se perdem ao recarregar a página. Login real, banco de dados e API ainda não foram implementados.
+| Parte | Situação |
+| --- | --- |
+| Modelagem (casos de uso, histórias, classes) | Feita |
+| Regras de matrícula, login e API no Spring Boot | Feitas e testadas **sem banco real** |
+| Telas em React | Protótipo com **dados de exemplo** |
+| MongoDB Atlas | Falta configurar |
+| Front ligado à API | Falta |
+| Sistema de cobranças | Simulado (registro no log) |
 
 ## Índice
 
@@ -162,6 +169,8 @@ Como professor, quero ver os alunos matriculados em cada disciplina para conhece
 cd backend
 ./mvnw test
 ```
+
+Para executar a API é preciso um MongoDB. Copie `backend/.env.example` para `backend/.env`, preencha os valores e rode `./mvnw spring-boot:run`.
 
 ## Como executar o protótipo
 

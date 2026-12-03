@@ -1,9 +1,12 @@
 import { Plus } from '@phosphor-icons/react'
 import Curriculo from './Curriculo.jsx'
+import Cursos from './Cursos.jsx'
 import { adicionar } from './itens.js'
 import Pessoas from './Pessoas.jsx'
 
 export default function Cadastro({ aba, estado, setEstado }) {
+  if (aba === 'cursos') return <Cursos estado={estado} setEstado={setEstado} />
+
   function enviar(evento) {
     evento.preventDefault()
     const dados = new FormData(evento.target)
