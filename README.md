@@ -4,7 +4,7 @@
 
 ## Status do Projeto
 
-Em andamento: **modelo de análise** (casos de uso e histórias de usuário). Ainda não há código.
+Em andamento: **modelagem** (casos de uso, histórias de usuário e diagrama de classes). Ainda não há código.
 
 ## Índice
 
@@ -49,21 +49,21 @@ Funcionalidades previstas:
 
 ```mermaid
 flowchart LR
-    aluno["Aluno"]
-    professor["Professor"]
-    secretaria["Secretaria"]
-    cobranca["Sistema de Cobranças"]
+    aluno["Aluno"]:::aluno
+    professor["Professor"]:::professor
+    secretaria["Secretaria"]:::secretaria
+    cobranca["Sistema de Cobranças"]:::comum
 
     subgraph sistema["Sistema de Matrículas"]
-        login(["Fazer login"])
-        matricular(["Matricular-se em disciplinas"])
-        cancelar(["Cancelar matrícula"])
-        consultar(["Consultar alunos matriculados"])
-        manter(["Manter disciplinas, professores e alunos"])
-        curriculo(["Gerar currículo do semestre"])
-        periodo(["Gerenciar período de matrículas"])
-        encerrar(["Encerrar período de matrículas"])
-        notificar(["Notificar cobrança"])
+        login(["Fazer login"]):::comum
+        matricular(["Matricular-se em disciplinas"]):::aluno
+        cancelar(["Cancelar matrícula"]):::aluno
+        consultar(["Consultar alunos matriculados"]):::professor
+        manter(["Manter disciplinas, professores e alunos"]):::secretaria
+        curriculo(["Gerar currículo do semestre"]):::secretaria
+        periodo(["Gerenciar período de matrículas"]):::secretaria
+        encerrar(["Encerrar período de matrículas"]):::secretaria
+        notificar(["Notificar cobrança"]):::comum
     end
 
     aluno --- matricular
@@ -82,7 +82,14 @@ flowchart LR
     periodo -. "include" .-> login
     matricular -. "include" .-> notificar
     encerrar -. "extend" .-> periodo
+
+    classDef aluno fill:#dbeafe,stroke:#1d4ed8,color:#111827
+    classDef professor fill:#fef3c7,stroke:#b45309,color:#111827
+    classDef secretaria fill:#ede9fe,stroke:#6d28d9,color:#111827
+    classDef comum fill:#f3f4f6,stroke:#4b5563,color:#111827
 ```
+
+Diagrama em arquivo separado: [casos de uso](docs/casos-de-uso.md). Veja também o [diagrama de classes](docs/diagrama-de-classes.md).
 
 ## Histórias de Usuário
 
