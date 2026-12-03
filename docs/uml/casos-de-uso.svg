@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 780" width="1060" height="780" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#111827">
+<defs>
+<marker id="seta" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L11 6L1 11" fill="none" stroke="#374151" stroke-width="1.4"/></marker>
+<marker id="heranca" viewBox="0 0 16 16" refX="14" refY="8" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M2 2L14 8L2 14Z" fill="#fff" stroke="#374151" stroke-width="1.4"/></marker>
+</defs>
+<rect width="1060" height="780" fill="#fff"/>
+<rect x="250" y="50" width="640" height="705" rx="6" fill="none" stroke="#111827" stroke-width="1.4"/>
+<text x="570" y="76" text-anchor="middle" font-weight="bold" font-size="16">Sistema de Matrículas</text>
+<g stroke="#1d4ed8" stroke-width="2.2" fill="none"><circle cx="130" cy="132" r="11" fill="#dbeafe"/><path d="M130 143V168M112 153H148M130 168L116 188M130 168L144 188"/></g>
+<text x="130" y="206" text-anchor="middle" font-weight="bold">Aluno</text>
+<g stroke="#b45309" stroke-width="2.2" fill="none"><circle cx="130" cy="272" r="11" fill="#fef3c7"/><path d="M130 283V308M112 293H148M130 308L116 328M130 308L144 328"/></g>
+<text x="130" y="346" text-anchor="middle" font-weight="bold">Professor</text>
+<g stroke="#6d28d9" stroke-width="2.2" fill="none"><circle cx="130" cy="472" r="11" fill="#ede9fe"/><path d="M130 483V508M112 493H148M130 508L116 528M130 508L144 528"/></g>
+<text x="130" y="546" text-anchor="middle" font-weight="bold">Secretaria</text>
+<g stroke="#4b5563" stroke-width="2.2" fill="none"><circle cx="130" cy="642" r="11" fill="#f3f4f6"/><path d="M130 653V678M112 663H148M130 678L116 698M130 678L144 698"/></g>
+<text x="130" y="716" text-anchor="middle" font-weight="bold">Usuário</text>
+<g stroke="#4b5563" stroke-width="2.2" fill="none"><circle cx="990" cy="182" r="11" fill="#f3f4f6"/><path d="M990 193V218M972 203H1008M990 218L976 238M990 218L1004 238"/></g>
+<text x="990" y="256" text-anchor="middle" font-weight="bold">Sistema de</text>
+<text x="990" y="273" text-anchor="middle" font-weight="bold">Cobranças</text>
+<ellipse cx="440" cy="125" rx="150" ry="30" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+<text x="440" y="130" text-anchor="middle" >Matricular-se em disciplinas</text>
+<ellipse cx="440" cy="200" rx="150" ry="30" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+<text x="440" y="205" text-anchor="middle" >Cancelar matrícula</text>
+<ellipse cx="440" cy="300" rx="150" ry="30" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/>
+<text x="440" y="305" text-anchor="middle" >Consultar alunos matriculados</text>
+<ellipse cx="440" cy="385" rx="150" ry="30" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.6"/>
+<text x="440" y="381.5" text-anchor="middle" >Manter cursos, disciplinas,</text>
+<text x="440" y="398.5" text-anchor="middle" >professores e alunos</text>
+<ellipse cx="440" cy="460" rx="150" ry="30" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.6"/>
+<text x="440" y="456.5" text-anchor="middle" >Gerar currículo e turmas</text>
+<text x="440" y="473.5" text-anchor="middle" >do semestre</text>
+<ellipse cx="440" cy="535" rx="150" ry="30" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.6"/>
+<text x="440" y="540" text-anchor="middle" >Abrir período de matrículas</text>
+<ellipse cx="440" cy="610" rx="150" ry="30" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.6"/>
+<text x="440" y="615" text-anchor="middle" >Encerrar período de matrículas</text>
+<ellipse cx="440" cy="690" rx="150" ry="30" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.6"/>
+<text x="440" y="695" text-anchor="middle" >Fazer login</text>
+<ellipse cx="770" cy="210" rx="100" ry="30" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.6"/>
+<text x="770" y="215" text-anchor="middle" >Notificar cobrança</text>
+<path d="M155 150L290 125" fill="none" stroke="#374151" stroke-width="1.4" />
+<path d="M155 160L290 200" fill="none" stroke="#374151" stroke-width="1.4" />
+<path d="M155 300H290" fill="none" stroke="#374151" stroke-width="1.4" />
+<path d="M155 500L290 385" fill="none" stroke="#374151" stroke-width="1.4" />
+<path d="M155 500L290 460" fill="none" stroke="#374151" stroke-width="1.4" />
+<path d="M155 500L290 535" fill="none" stroke="#374151" stroke-width="1.4" />
+<path d="M155 500L290 610" fill="none" stroke="#374151" stroke-width="1.4" />
+<path d="M155 672L290 690" fill="none" stroke="#374151" stroke-width="1.4" />
+<path d="M108 160H55V670H100" fill="none" stroke="#374151" stroke-width="1.4" marker-end="url(#heranca)"/>
+<path d="M108 300H55" fill="none" stroke="#374151" stroke-width="1.4" />
+<path d="M108 500H55" fill="none" stroke="#374151" stroke-width="1.4" />
+<path d="M590 125Q680 130 725 183" fill="none" stroke="#374151" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#seta)"/>
+<text x="668" y="128" text-anchor="middle" font-size="12" fill="#4b5563">«include»</text>
+<path d="M590 200L668 208" fill="none" stroke="#374151" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#seta)"/>
+<text x="628" y="192" text-anchor="middle" font-size="12" fill="#4b5563">«include»</text>
+<path d="M590 610Q770 520 775 242" fill="none" stroke="#374151" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#seta)"/>
+<text x="735" y="460" text-anchor="middle" font-size="12" fill="#4b5563">«include»</text>
+<path d="M870 210H965" fill="none" stroke="#374151" stroke-width="1.4" />
+<text x="570" y="740" text-anchor="middle" font-size="12" fill="#4b5563">Todos os demais casos de uso exigem o usuário autenticado.</text>
+</svg>

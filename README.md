@@ -35,7 +35,8 @@
 
 - [Casos de uso](docs/casos-de-uso.md)
 - [Diagrama de classes (versão atual)](docs/diagrama-de-classes.md)
-- Versões anteriores: [casos de uso v1](docs/versoes/casos-de-uso-v1.md), [classes v1](docs/versoes/diagrama-de-classes-v1.md) e [classes v2](docs/versoes/diagrama-de-classes-v2.md)
+- [Sequência da matrícula](docs/sequencia-matricula.md)
+- Versões anteriores: [casos de uso v1](docs/versoes/casos-de-uso-v1.md), [casos de uso v2](docs/versoes/casos-de-uso-v2.md), [classes v1](docs/versoes/diagrama-de-classes-v1.md) e [classes v2](docs/versoes/diagrama-de-classes-v2.md)
 - [Arquitetura](docs/arquitetura.md)
 - [Pendências](PENDENCIAS.md)
 
@@ -76,51 +77,9 @@ MongoDB Atlas.
 
 ## Diagrama de Casos de Uso
 
-```mermaid
-flowchart LR
-    aluno["Aluno"]:::aluno
-    professor["Professor"]:::professor
-    secretaria["Secretaria"]:::secretaria
-    cobranca["Sistema de Cobranças"]:::comum
+![Diagrama de casos de uso](docs/uml/casos-de-uso.svg)
 
-    subgraph sistema["Sistema de Matrículas"]
-        login(["Fazer login"]):::comum
-        matricular(["Matricular-se em disciplinas"]):::aluno
-        cancelar(["Cancelar matrícula"]):::aluno
-        consultar(["Consultar alunos matriculados"]):::professor
-        manter(["Manter disciplinas, professores e alunos"]):::secretaria
-        curriculo(["Gerar currículo e turmas do semestre"]):::secretaria
-        periodo(["Gerenciar período de matrículas"]):::secretaria
-        encerrar(["Encerrar período de matrículas"]):::secretaria
-        notificar(["Notificar cobrança"]):::comum
-    end
-
-    aluno --- matricular
-    aluno --- cancelar
-    professor --- consultar
-    secretaria --- manter
-    secretaria --- curriculo
-    secretaria --- periodo
-    notificar --- cobranca
-
-    matricular -. "include" .-> login
-    cancelar -. "include" .-> login
-    consultar -. "include" .-> login
-    manter -. "include" .-> login
-    curriculo -. "include" .-> login
-    periodo -. "include" .-> login
-    matricular -. "include" .-> notificar
-    cancelar -. "include" .-> notificar
-    encerrar -. "include" .-> notificar
-    encerrar -. "extend" .-> periodo
-
-    classDef aluno fill:#dbeafe,stroke:#1d4ed8,color:#111827
-    classDef professor fill:#fef3c7,stroke:#b45309,color:#111827
-    classDef secretaria fill:#ede9fe,stroke:#6d28d9,color:#111827
-    classDef comum fill:#f3f4f6,stroke:#4b5563,color:#111827
-```
-
-Diagrama em arquivo separado: [casos de uso](docs/casos-de-uso.md). Veja também o [diagrama de classes](docs/diagrama-de-classes.md).
+Veja também o [diagrama de classes](docs/diagrama-de-classes.md).
 
 ## Histórias de Usuário
 
@@ -217,6 +176,42 @@ flowchart LR
     classDef dominio fill:#fef3c7,stroke:#b45309,color:#111827
     classDef dados fill:#dcfce7,stroke:#15803d,color:#111827
     classDef externo fill:#f3f4f6,stroke:#4b5563,color:#111827
+```
+
+### Sequência: matricular-se
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"actorBkg": "#ede9fe", "actorBorder": "#6d28d9", "noteBkgColor": "#fef3c7", "primaryColor": "#dbeafe"}}}%%
+sequenceDiagram
+    actor A as Aluno
+    participant T as Tela do aluno
+    participant C as AlunoController
+    participant S as MatriculaService
+    participant AL as aluno : Aluno
+    participant O as oferta : OfertaDisciplina
+    participant DB as MongoDB Atlas
+    participant CB as ServicoCobranca
+
+    A->>T: escolhe a disciplina
+    T->>C: POST /api/aluno/matriculas
+    C->>S: matricular(login, ofertaId, tipo)
+    S->>DB: busca currículo atual e aluno
+    alt período fechado ou turma fora do currículo
+        S-->>T: 422 com a mensagem
+    else período aberto
+        S->>AL: matricular(oferta, tipo, curriculo)
+        alt disciplina repetida, limite usado ou turma lotada
+            AL-->>T: 422 com a mensagem
+        else matrícula aceita
+            AL->>O: inscrever(inscrito)
+            AL-->>S: matricula
+            S->>DB: salva oferta e aluno
+            S->>CB: notificar(aluno, matrículas do semestre)
+            S-->>C: matricula
+            C-->>T: 201 Created
+            T-->>A: confirma a matrícula
+        end
+    end
 ```
 
 ## 🔧 Instalação e Execução
