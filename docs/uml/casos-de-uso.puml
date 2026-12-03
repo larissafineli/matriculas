@@ -1,0 +1,43 @@
+@startuml casos-de-uso
+!pragma layout smetana
+title Sistema de Matrículas - Casos de Uso (v3)
+left to right direction
+skinparam shadowing false
+skinparam packageStyle rectangle
+
+actor "Usuário" as Usuario
+actor "Aluno" as Aluno #DBEAFE
+actor "Professor" as Professor #FEF3C7
+actor "Secretaria" as Secretaria #EDE9FE
+actor "Sistema de\nCobranças" as Cobrancas <<sistema externo>>
+
+Usuario <|-- Aluno
+Usuario <|-- Professor
+Usuario <|-- Secretaria
+
+rectangle "Sistema de Matrículas" {
+  usecase "Fazer login" as Login #F3F4F6
+  usecase "Matricular-se em disciplinas" as Matricular #DBEAFE
+  usecase "Cancelar matrícula" as Cancelar #DBEAFE
+  usecase "Consultar alunos matriculados" as Consultar #FEF3C7
+  usecase "Manter cursos, disciplinas,\nprofessores e alunos" as Manter #EDE9FE
+  usecase "Gerar currículo e turmas\ndo semestre" as Curriculo #EDE9FE
+  usecase "Abrir período de matrículas" as Abrir #EDE9FE
+  usecase "Encerrar período de matrículas" as Encerrar #EDE9FE
+  usecase "Notificar cobrança" as Notificar #F3F4F6
+}
+
+Usuario --> Login
+Aluno --> Matricular
+Aluno --> Cancelar
+Professor --> Consultar
+Secretaria --> Manter
+Secretaria --> Curriculo
+Secretaria --> Abrir
+Secretaria --> Encerrar
+
+Matricular ..> Notificar : <<include>>
+Cancelar ..> Notificar : <<include>>
+Encerrar ..> Notificar : <<include>>
+Notificar --> Cobrancas
+@enduml

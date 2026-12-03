@@ -4,6 +4,8 @@ Versão 3. Azul: aluno. Amarelo: professor. Lilás: secretaria. Cinza: compartil
 
 ![Diagrama de casos de uso](uml/casos-de-uso.svg)
 
+Fonte PlantUML: [casos-de-uso.puml](uml/casos-de-uso.puml).
+
 ## Mudanças da versão 2 para a 3
 
 - Notação UML: atores como bonecos, casos de uso como elipses e o limite do sistema.
